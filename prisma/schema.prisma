@@ -1,0 +1,22 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Link {
+  id          String    @id @default(uuid())
+  // The short code, e.g., 'docs'. Must be globally unique (A-Za-z0-9, 6-8 chars).
+  shortCode   String    @unique @db.VarChar(8)
+  // The original, long URL
+  targetUrl   String    @db.Text
+  // Total times the short link has been clicked/redirected
+  totalClicks Int       @default(0)
+  createdAt   DateTime  @default(now())
+  // Timestamp of the last successful redirect
+  lastClicked DateTime?
+}
